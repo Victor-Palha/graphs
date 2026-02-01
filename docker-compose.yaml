@@ -1,0 +1,14 @@
+services:
+  graph-db:
+    image: bitnami/postgresql:latest
+    container_name: graph-db
+    environment:
+      - POSTGRESQL_USERNAME=postgres
+      - POSTGRESQL_PASSWORD=postgres
+      - POSTGRESQL_DATABASE=graphs_dev
+    ports:
+      - "5432:5432"
+
+volumes:
+  graph-db-data:
+    driver: local
