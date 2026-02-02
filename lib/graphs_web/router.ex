@@ -9,6 +9,12 @@ defmodule GraphsWeb.Router do
     pipe_through :api
   end
 
+  forward "/graphql", Absinthe.Plug, schema: GraphsWeb.Graphql.Schema
+
+  forward "/graphiql", Absinthe.Plug.GraphiQL,
+    schema: GraphsWeb.Graphql.Schema,
+    interface: :simple
+
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:graphs, :dev_routes) do
     # If you want to use the LiveDashboard in production, you should put
